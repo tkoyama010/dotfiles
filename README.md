@@ -186,6 +186,10 @@ This applies the home-manager configuration for the current system (e.g. `Tetsuo
   - `statusline.sh`: Custom status line script showing model, token usage, git info.
   - `settings.local.json.template`: Template for local settings with statusLine configuration.
 - `.claude/skills/ruff-lint/`: Ruff linting skill for GitHub Copilot CLI and Claude Code.
+- `modules/home-manager/claude/`: Claude Code user-level files deployed by home-manager.
+  - `agents/light-task.md`: Haiku subagent for routine reads, status checks and small appends (`~/.claude/agents/`).
+  - `rules/session-hygiene.md`: Rule to delegate light work and split long sessions (`~/.claude/rules/`).
+  - Sets `ENABLE_TOOL_SEARCH=auto` so MCP tools load upfront while they are small.
 - `opencode/`: Configuration for [OpenCode](https://opencode.ai) CLI.
   - `opencode.jsonc`: Main config (provider, MCP, plugins, GLM-5.2 image input).
   - `caveman.json`: Config for [caveman-opencode-plugin](https://www.npmjs.com/package/caveman-opencode-plugin) (npm).
