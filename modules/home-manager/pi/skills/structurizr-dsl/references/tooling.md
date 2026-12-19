@@ -17,18 +17,18 @@ Note: the standalone `structurizr-cli` no longer receives updates; the consolida
 
 ## Commands
 
-| Command                                                                          | What it does                                              |
-| -------------------------------------------------------------------------------- | --------------------------------------------------------- |
-| `playground`                                                                     | Write DSL and see diagrams in the browser                  |
-| `local`                                                                          | Run Structurizr local (Lite): view and edit layout         |
-| `server`                                                                         | Run a Structurizr server (licensed)                        |
-| `export`                                                                         | Export to PlantUML, Mermaid, static HTML, images, JSON     |
-| `push` / `pull`                                                                  | Move workspaces to and from a server                       |
-| `branches` / `create` / `delete` / `lock` / `unlock` / `merge`                    | Server workspace management                                |
-| `validate`                                                                       | Check the workspace parses and is consistent               |
-| `inspect`                                                                        | Run inspections (naming, missing descriptions, direction…) |
-| `list`                                                                           | List the elements in a workspace                           |
-| `version` / `help`                                                               | —                                                          |
+| Command                                                        | What it does                                               |
+| -------------------------------------------------------------- | ---------------------------------------------------------- |
+| `playground`                                                   | Write DSL and see diagrams in the browser                  |
+| `local`                                                        | Run Structurizr local (Lite): view and edit layout         |
+| `server`                                                       | Run a Structurizr server (licensed)                        |
+| `export`                                                       | Export to PlantUML, Mermaid, static HTML, images, JSON     |
+| `push` / `pull`                                                | Move workspaces to and from a server                       |
+| `branches` / `create` / `delete` / `lock` / `unlock` / `merge` | Server workspace management                                |
+| `validate`                                                     | Check the workspace parses and is consistent               |
+| `inspect`                                                      | Run inspections (naming, missing descriptions, direction…) |
+| `list`                                                         | List the elements in a workspace                           |
+| `version` / `help`                                             | —                                                          |
 
 Java CLI examples (arguments are `-w` / `-f` / `-o`):
 
@@ -41,17 +41,17 @@ structurizr-cli export   -w workspace.dsl -f mermaid -o diagrams
 
 ## Export formats (`export -format`)
 
-| Format                                    | Use                                                                  |
-| ----------------------------------------- | -------------------------------------------------------------------- |
-| `plantuml` (= `plantuml/structurizr`)     | Default PlantUML output                                              |
-| `plantuml/c4plantuml`                     | C4-PlantUML macros (the community standard)                          |
-| `mermaid`                                 | Mermaid, pastes straight into GitHub and Markdown                    |
-| `websequencediagrams`                     | For dynamic views                                                    |
-| `static`                                  | Static HTML site, one file per view                                  |
-| `png` / `svg`                             | Images via the browser-based renderer                                |
-| `json`                                    | Structurizr JSON, to hand to other tools                             |
-| `theme`                                   | Build a theme from the workspace styles and tags                     |
-| fully qualified class name                | Custom exporter (put the JAR in a `plugins` directory)               |
+| Format                                | Use                                                    |
+| ------------------------------------- | ------------------------------------------------------ |
+| `plantuml` (= `plantuml/structurizr`) | Default PlantUML output                                |
+| `plantuml/c4plantuml`                 | C4-PlantUML macros (the community standard)            |
+| `mermaid`                             | Mermaid, pastes straight into GitHub and Markdown      |
+| `websequencediagrams`                 | For dynamic views                                      |
+| `static`                              | Static HTML site, one file per view                    |
+| `png` / `svg`                         | Images via the browser-based renderer                  |
+| `json`                                | Structurizr JSON, to hand to other tools               |
+| `theme`                               | Build a theme from the workspace styles and tags       |
+| fully qualified class name            | Custom exporter (put the JAR in a `plugins` directory) |
 
 - Without `-output`, files land next to the workspace; otherwise one file per view in the given directory
 - PlantUML and Mermaid do **not** reproduce every style (shapes, icons, line colours). Use the playground / local / server to judge the looks
@@ -105,7 +105,14 @@ docker run -it --rm -p 3000:3000 -e PORT=3000 structurizr/mcp -dsl -mermaid -pla
 Clients that only speak stdio (Claude Desktop, and pi without an MCP bridge extension) connect through `mcp-remote`:
 
 ```json
-{ "mcpServers": { "structurizr-mcp": { "command": "npx", "args": ["mcp-remote", "http://localhost:3000/mcp"] } } }
+{
+  "mcpServers": {
+    "structurizr-mcp": {
+      "command": "npx",
+      "args": ["mcp-remote", "http://localhost:3000/mcp"]
+    }
+  }
+}
 ```
 
 pi has no built-in MCP support: it expects CLI tools documented by a skill (which is what this skill does), or an extension that bridges an MCP server. So the default here is the CLI; wire the MCP server only if you want the agent to call validate / inspect / export as tools.
