@@ -1,69 +1,68 @@
-# Structurizr — ツールとコマンド
+# Structurizr — tooling and commands
 
-出典: <https://docs.structurizr.com/commands>、<https://docs.structurizr.com/export>（2026-12 時点）。
+Sources: <https://docs.structurizr.com/commands>, <https://docs.structurizr.com/export>, <https://docs.structurizr.com/ai/mcp> (as of 2026-12).
 
-## インストール
+## Install
 
 ```sh
-# nixpkgs の structurizr-cli（Java 版。validate / export に使う）
+# nixpkgs build of the Java CLI — good for validate / inspect / export
 nix run nixpkgs#structurizr-cli -- validate -w workspace.dsl
 
-# ローカルで図を見ながらレイアウトを直す（旧 Structurizr Lite 相当）
+# Structurizr local (the equivalent of Lite): view diagrams and fix layout
 docker run -it --rm -p 8080:8080 -v "$PWD:/usr/local/structurizr" structurizr/lite
 # → http://localhost:8080
 ```
 
-注意: 旧 `structurizr-cli` は更新が止まり、統合ツール（playground / local / server / export / push / pull …）に移行した。`nixpkgs#structurizr-cli` は Java 版で、`validate` と `export` は今も動く。最新のコマンドは公式の [Commands](https://docs.structurizr.com/commands) を見る。
+Note: the standalone `structurizr-cli` no longer receives updates; the consolidated tooling (`playground`, `local`, `server`, `export`, `push`, `pull`, …) replaces it. The `nixpkgs#structurizr-cli` build still validates and exports. Check [Commands](https://docs.structurizr.com/commands) for the current surface.
 
-## コマンド
+## Commands
 
-| コマンド                                                       | 内容                                                      |
-| -------------------------------------------------------------- | --------------------------------------------------------- |
-| `playground`                                                   | ブラウザで DSL を書いて図を見る                           |
-| `local`                                                        | Structurizr local を起動（Lite 相当。レイアウトを直せる） |
-| `server`                                                       | Structurizr server を起動（ライセンスが必要）             |
-| `export`                                                       | PlantUML / Mermaid / 静的 HTML などに書き出す             |
-| `push` / `pull`                                                | server とのやりとり                                       |
-| `branches` / `create` / `delete` / `lock` / `unlock` / `merge` | server のワークスペース管理                               |
-| `validate`                                                     | workspace の検証（構文と整合）                            |
-| `inspect`                                                      | 検査（命名、説明の欠落、関係の向きなど）                  |
-| `list`                                                         | workspace の中の要素を一覧                                |
-| `version` / `help`                                             | —                                                         |
+| Command                                                                          | What it does                                              |
+| -------------------------------------------------------------------------------- | --------------------------------------------------------- |
+| `playground`                                                                     | Write DSL and see diagrams in the browser                  |
+| `local`                                                                          | Run Structurizr local (Lite): view and edit layout         |
+| `server`                                                                         | Run a Structurizr server (licensed)                        |
+| `export`                                                                         | Export to PlantUML, Mermaid, static HTML, images, JSON     |
+| `push` / `pull`                                                                  | Move workspaces to and from a server                       |
+| `branches` / `create` / `delete` / `lock` / `unlock` / `merge`                    | Server workspace management                                |
+| `validate`                                                                       | Check the workspace parses and is consistent               |
+| `inspect`                                                                        | Run inspections (naming, missing descriptions, direction…) |
+| `list`                                                                           | List the elements in a workspace                           |
+| `version` / `help`                                                               | —                                                          |
 
-Java 版 CLI の例（`structurizr-cli` の引数は `-w` / `-f` / `-o`）:
+Java CLI examples (arguments are `-w` / `-f` / `-o`):
 
 ```sh
 structurizr-cli validate -w workspace.dsl
-structurizr-cli inspect  -w workspace.dsl
+structurizr-cli inspect  -w workspace.dsl -severity error,warning
 structurizr-cli list     -w workspace.dsl
 structurizr-cli export   -w workspace.dsl -f mermaid -o diagrams
 ```
 
-## 書き出し形式（`export -format`）
+## Export formats (`export -format`)
 
-| 形式                                   | 用途                                           |
-| -------------------------------------- | ---------------------------------------------- |
-| `plantuml`（= `plantuml/structurizr`） | 既定の PlantUML。C4-PlantUML のマクロを使う    |
-| `plantuml/c4plantuml`                  | C4-PlantUML（コミュニティの標準マクロ）        |
-| `mermaid`                              | Mermaid。GitHub / Markdown にそのまま貼れる    |
-| `websequencediagrams`                  | 動的ビュー向け                                 |
-| `static`                               | 静的 HTML サイト（1 ビュー 1 ファイル）        |
-| `png` / `svg`                          | ブラウザ版レンダラで画像にする                 |
-| `json`                                 | Structurizr の JSON 形式（他ツールに渡す）     |
-| `theme`                                | workspace の styles から theme を作る          |
-| 完全修飾クラス名                       | 自作のエクスポータ（`plugins/` に JAR を置く） |
+| Format                                    | Use                                                                  |
+| ----------------------------------------- | -------------------------------------------------------------------- |
+| `plantuml` (= `plantuml/structurizr`)     | Default PlantUML output                                              |
+| `plantuml/c4plantuml`                     | C4-PlantUML macros (the community standard)                          |
+| `mermaid`                                 | Mermaid, pastes straight into GitHub and Markdown                    |
+| `websequencediagrams`                     | For dynamic views                                                    |
+| `static`                                  | Static HTML site, one file per view                                  |
+| `png` / `svg`                             | Images via the browser-based renderer                                |
+| `json`                                    | Structurizr JSON, to hand to other tools                             |
+| `theme`                                   | Build a theme from the workspace styles and tags                     |
+| fully qualified class name                | Custom exporter (put the JAR in a `plugins` directory)               |
 
-- 出力先を省略すると workspace と同じディレクトリに出る
-- PlantUML / Mermaid は **styles のすべてを再現しない**（形・アイコン・線の色など）。見た目まで確認するなら playground / local / server で見る
-- `-output` でディレクトリを指定する。1 ビュー 1 ファイル
+- Without `-output`, files land next to the workspace; otherwise one file per view in the given directory
+- PlantUML and Mermaid do **not** reproduce every style (shapes, icons, line colours). Use the playground / local / server to judge the looks
 
-## inspect（モデルの検査）
+## inspect (model hygiene)
 
 ```sh
 structurizr-cli inspect -w workspace.dsl -severity error,warning
 ```
 
-既定の重大度はすべて `error`。workspace か要素の `properties` で変えられる。
+Every violation is `error` by default. Change the severity with properties on the workspace or on an element:
 
 ```dsl
 workspace {
@@ -75,27 +74,56 @@ workspace {
 }
 ```
 
-- `structurizr.inspection.` + 検査の種類（例: `model.container.technology`）
-- ワイルドカード可（`structurizr.inspection.model.*`）。関係は `model.relationship[component->component].technology` の形で型ごとに指定できる
-- 上位の要素に書くと、その配下にまとめて効く
+- Property name: `structurizr.inspection.` + the inspection type (for example `model.container.technology`)
+- Wildcards work (`structurizr.inspection.model.*`); relationships can be narrowed by types (`model.relationship[component->component].technology`)
+- Setting it higher up the model applies to everything below
 
-主な検査の種類: `workspace.scope`（コンテナビューが複数システムにまたがる）、`model.person.description`、`model.softwaresystem.description` / `.documentation` / `.decisions`、`model.container.description` / `.technology`、`model.component.description` / `.technology`、`model.deploymentnode.description` / `.technology` / `.empty`、`model.infrastructurenode.description` / `.technology`、`model.element.disconnected` / `.noview`、`model.relationship.description` / `.technology`、`views.empty` / `views.view.empty` / `.key` / `.layout`
+Common inspection types: `workspace.scope` (container views spanning several systems), `model.person.description`, `model.softwaresystem.description` / `.documentation` / `.decisions`, `model.container.description` / `.technology`, `model.component.description` / `.technology`, `model.deploymentnode.description` / `.technology` / `.empty`, `model.infrastructurenode.description` / `.technology`, `model.element.disconnected` / `.noview`, `model.relationship.description` / `.technology`, `views.empty` / `views.view.empty` / `.key` / `.layout`.
 
-CI では `-severity error,warning` で回し、意図的に残すものは `properties` で `info` にする、という使い方が実用的。
+A practical split for CI: fail on `-severity error,warning`, and downgrade the violations you accept on purpose to `info` via properties.
 
-## CI に入れる例
+## Official MCP server (the vendor-supported way to let an agent drive Structurizr)
+
+Structurizr ships a free MCP server (<https://github.com/structurizr/structurizr/tree/main/structurizr-mcp>). It runs standalone over stateless HTTP and exposes:
+
+- `-dsl`: validate, parse, and inspect a DSL string
+- `-mermaid` / `-plantuml`: export a view to Mermaid, PlantUML, or C4-PlantUML
+- `-server-create` / `-server-read` / `-server-update` / `-server-delete`: manage workspaces on a Structurizr server
+
+Two ways to reach it:
+
+```sh
+# Hosted instance (DSL, PlantUML, and Mermaid tools enabled). Zero install, but your
+# DSL leaves the machine — avoid it for private architecture.
+#   https://mcp.structurizr.com/mcp
+
+# Self-hosted
+docker pull structurizr/mcp
+docker run -it --rm -p 3000:3000 -e PORT=3000 structurizr/mcp -dsl -mermaid -plantuml
+```
+
+Clients that only speak stdio (Claude Desktop, and pi without an MCP bridge extension) connect through `mcp-remote`:
+
+```json
+{ "mcpServers": { "structurizr-mcp": { "command": "npx", "args": ["mcp-remote", "http://localhost:3000/mcp"] } } }
+```
+
+pi has no built-in MCP support: it expects CLI tools documented by a skill (which is what this skill does), or an extension that bridges an MCP server. So the default here is the CLI; wire the MCP server only if you want the agent to call validate / inspect / export as tools.
+
+## CI example
 
 ```yaml
 - run: nix run nixpkgs#structurizr-cli -- validate -w docs/architecture/workspace.dsl
+- run: nix run nixpkgs#structurizr-cli -- inspect -w docs/architecture/workspace.dsl -severity error,warning
 - run: nix run nixpkgs#structurizr-cli -- export -w docs/architecture/workspace.dsl -f mermaid -o /tmp/diagrams
 ```
 
-図を生成物として commit するなら、CI で `export` して差分が出ないことを確かめる（図が古くならない）。
+If you commit generated diagrams, have CI export them and fail when the diff is non-empty, so they cannot go stale.
 
-## Structurizr を使わない選択肢
+## Alternatives to Structurizr
 
-- **Mermaid の C4 構文**（`C4Context`）: 依存を増やさず 1 ファイルで済む。モデルとビューが分離されず、複数の図で同じ要素を共有できない
-- **PlantUML の C4-PlantUML**: 図ごとにファイルを書く。同じ問題がある
-- **D2 / Graphviz**: 汎用。C4 の記法は自分で作ることになる
+- **Mermaid C4 syntax** (`C4Context`): no extra dependency and a single file, but the model and the views are not separated, so several diagrams cannot share one model
+- **C4-PlantUML**: one file per diagram, same limitation
+- **D2 / Graphviz**: general purpose; you invent the C4 notation yourself
 
-モデルを 1 つ持って複数の図を出す、という要件があるなら Structurizr を選ぶ。1 枚で足りるなら Mermaid で十分。
+Pick Structurizr when you need one model and many views. For a single diagram, Mermaid is enough.

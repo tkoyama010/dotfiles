@@ -1,30 +1,30 @@
-# Structurizr DSL cookbook — レシピ
+# Structurizr DSL cookbook — recipes
 
-出典: <https://docs.structurizr.com/dsl/cookbook>（2026-12 時点）。
+Source: <https://docs.structurizr.com/dsl/cookbook> (as of 2026-12).
 
-## レシピ一覧（公式）
+## Recipe index (official)
 
 Amazon Web Services / Bulk operations (elements) / Component view / Container view / Container view (multiple software systems) / Custom elements / Custom view / DSL and code / Deployment groups / Deployment view / Dynamic view / Dynamic view (parallel sequences) / Element styles / Filtered view / Groups / Image view / Implied relationships / Perspectives (static, dynamic) / Relationship styles / Scripts / Shared components / System context view / Themes / Workspace / Workspace extension
 
-## group（境界でまとめる）
+## group (draw a boundary)
 
-同じレベルの要素だけを group に入れられる（model では人とシステム、system では container、container では component）。境界は破線で描かれる。
+Only elements at the same level can share a group (people and systems in the model, containers in a software system, components in a container). Groups render as dashed boundaries.
 
 ```dsl
 model {
-    group "社内" {
+    group "Internal" {
         a = softwareSystem "A"
     }
-    group "外部" {
+    group "External" {
         b = softwareSystem "B"
     }
     a -> b
 }
 ```
 
-- すべての group の見た目: `element "Group" { color #ff0000 }`
-- 個別の group: `element "Group:社内" { color #ff0000 }`
-- 入れ子にするときは区切り文字を決める:
+- All groups: `element "Group" { color #ff0000 }`
+- One group: `element "Group:Internal" { color #ff0000 }`
+- Nested groups need a separator:
 
 ```dsl
 model {
@@ -42,7 +42,7 @@ views {
 }
 ```
 
-## deployment view（どこで動くか）
+## deployment view (where it runs)
 
 ```dsl
 model {
@@ -62,21 +62,21 @@ model {
     }
 }
 views {
-    deployment * development {      // 環境の識別子（または名前）で指定する
+    deployment * development {      // scope is the environment identifier (or name)
         include *
         autoLayout lr
     }
 }
 ```
 
-- デプロイ環境は `model` の中に書く（`views` ではない）
-- ソフトウェアシステムのインスタンスは `softwareSystemInstance`、コンテナは `containerInstance`
-- `instances "1..N"` で台数を表せる。`infrastructureNode` は LB / FW / DNS など
-- 環境ごとに `deploymentEnvironment` を作る（development / staging / production）
+- Deployment environments live inside `model`, not `views`
+- `softwareSystemInstance` for a system, `containerInstance` for a container
+- `instances "1..N"` expresses counts; `infrastructureNode` is for load balancers, firewalls, DNS
+- One `deploymentEnvironment` per environment (development / staging / production)
 
-## dynamic view（時系列）
+## dynamic view (a flow over time)
 
-静的なモデルには「概要の関係」だけを書き、細かいやりとりは dynamic view に書く。関係のインスタンスに順番を付けて見せる。
+Keep the static model to summary-level relationships, and put the step-by-step interaction in a dynamic view. Dynamic views show ordered _instances_ of relationships.
 
 ```dsl
 views {
@@ -91,17 +91,17 @@ views {
 }
 ```
 
-- スコープは `*` / software system / container
-- `1: a -> b "..."` の形で順番を明示できる
-- 並行する流れは Dynamic view (parallel sequences) のレシピを参照
+- Scope is `*`, a software system, or a container
+- `1: a -> b "..."` fixes the order explicitly
+- For parallel flows, see the Dynamic view (parallel sequences) recipe
 
-## そのほか、よく使うもの
+## Other things worth knowing
 
-- **要素のスタイル**: `element "Container" { shape RoundedBox background "#438dd5" color "#ffffff" }`。タグは大文字小文字を区別する。`Group`、`Group:<名前>`、`Element`、`Person`、`Software System`、`Container`、`Component`、`Deployment Node`、`Infrastructure Node`、`Container Instance`、`Software System Instance`、`Relationship` が既定
-- **関係のスタイル**: `relationship "非同期" { style dashed color #999999 }`。タグを関係に付けて使う（`a -> b "送る" { tags "非同期" }`）
-- **filtered view**: `filtered cont "include" "Element,Relationship" "cont-all" "全部"`。base ビューをタグで絞る。base ビューは一覧から消えるので、全部を見たいときは `Element,Relationship` を含む filtered view をもう 1 つ作る
-- **workspace の拡張**: `workspace extends base.dsl { ... }`、`!element <id> { tags "..." }`、`!elements "element.type==Container" { ... }`
-- **カスタム要素**: `element "用語" "metadata"` + `custom view`。C4 の外のもの（組織、規約など）を描く
-- **AWS / Azure / GCP**: 公式のテーマを `themes` で読み、`element "Amazon EC2" { ... }` のようなタグを付けてアイコンを当てる（cookbook の Amazon Web Services を参照）
-- **workspace を分割**: `!include` で要素ごとにファイルを分ける。大きくなったら `!identifiers hierarchical` を検討
-- **コードから起こす**: `!script` や `!components`（Java 版）でコードから要素を拾う。手で維持するのが現実的な範囲を超えたら使う
+- **Element styles**: `element "Container" { shape RoundedBox background "#438dd5" color "#ffffff" }`. Tags are case sensitive. Built-ins: `Group`, `Group:<name>`, `Element`, `Person`, `Software System`, `Container`, `Component`, `Deployment Node`, `Infrastructure Node`, `Container Instance`, `Software System Instance`, `Relationship`
+- **Relationship styles**: `relationship "Asynchronous" { style dashed color #999999 }`, driven by tags you add to relationships (`a -> b "Sends" { tags "Asynchronous" }`)
+- **Filtered views**: `filtered cont "include" "Element,Relationship" "cont-all" "Everything"` filters a base view by tags. The base view disappears from the list once a filtered view exists, so add a second filtered view that includes `Element,Relationship` if you still want it
+- **Workspace extension**: `workspace extends base.dsl { ... }`, `!element <id> { tags "..." }`, `!elements "element.type==Container" { ... }`
+- **Custom elements**: `element "Concept" "metadata"` plus a `custom view` for things outside the C4 model (org units, conventions)
+- **AWS / Azure / GCP**: load the official themes with `themes` and tag elements (for example `element "Amazon EC2" { ... }`) to pick up icons — see the Amazon Web Services recipe
+- **Splitting a workspace**: `!include` per element group; consider `!identifiers hierarchical` once it grows
+- **Deriving from code**: `!script` or `!components` (Java) can extract elements from a codebase when hand-maintaining the model stops being realistic
