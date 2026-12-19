@@ -29,16 +29,16 @@ Children: `!identifiers` / `archetypes` / `group` / `person` / `softwareSystem` 
 
 ### Deployment
 
-| Keyword                  | Form                                                                                      |
-| ------------------------ | ----------------------------------------------------------------------------------------- |
+| Keyword                  | Form                                                                                               |
+| ------------------------ | -------------------------------------------------------------------------------------------------- |
 | `deploymentEnvironment`  | `deploymentEnvironment <name> { }` (children: group, deploymentGroup, deploymentNode, `->`, `-/>`) |
-| `deploymentGroup`        | `deploymentGroup <name>` (limits relationship replication to the group)                    |
-| `deploymentNode`         | `deploymentNode <name> [description] [technology] [tags] [instances] { }` (nestable)       |
+| `deploymentGroup`        | `deploymentGroup <name>` (limits relationship replication to the group)                            |
+| `deploymentNode`         | `deploymentNode <name> [description] [technology] [tags] [instances] { }` (nestable)               |
 | `infrastructureNode`     | `infrastructureNode <name> [description] [technology] [tags] { }` (load balancers, firewalls, DNS) |
-| `softwareSystemInstance` | `softwareSystemInstance <identifier> [deploymentGroups] [tags] { }`                        |
-| `containerInstance`      | `containerInstance <identifier> [deploymentGroups] [tags] { }`                             |
-| `instanceOf`             | alias for `softwareSystemInstance` / `containerInstance`                                   |
-| `healthCheck`            | `healthCheck <name> <url> [interval seconds, default 60] [timeout ms, default 0]`          |
+| `softwareSystemInstance` | `softwareSystemInstance <identifier> [deploymentGroups] [tags] { }`                                |
+| `containerInstance`      | `containerInstance <identifier> [deploymentGroups] [tags] { }`                                     |
+| `instanceOf`             | alias for `softwareSystemInstance` / `containerInstance`                                           |
+| `healthCheck`            | `healthCheck <name> <url> [interval seconds, default 60] [timeout ms, default 0]`                  |
 
 `instances` takes a number or a range (`1..N`, `0..1`, `1..3`, `0.._`).
 
@@ -62,17 +62,17 @@ Children: `!identifiers` / `archetypes` / `group` / `person` / `softwareSystem` 
 
 `views { ... }`. Children: systemLandscape / systemContext / container / component / filtered / dynamic / deployment / custom / image / styles / theme / themes / terminology / properties.
 
-| View            | Form                                                              | Meaning of `include *`                                                                          |
-| --------------- | ----------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
-| System Landscape | `systemLandscape [key] [description] { }`                        | All people and software systems                                                                  |
-| System Context   | `systemContext <system> [key] [description] { }`                 | The system in scope plus directly connected people and systems (`*?` limits it to relationships) |
-| Container        | `container <system> [key] [description] { }`                     | The system's containers plus directly connected people and systems                               |
-| Component        | `component <container> [key] [description] { }`                  | The container's components plus directly connected elements                                      |
-| Dynamic          | `dynamic <*|system|container> [key] [description] { }`           | Not used; list relationships inside (`<order>: a -> b "Description"`)                            |
-| Deployment       | `deployment <*|system> <environment> [key] [description] { }`    | Deployment nodes, infrastructure nodes, and container instances in that environment              |
-| Filtered         | `filtered <baseKey> include|exclude <tags> [key] [description] { }` | Not used; filters a base view by tags                                                         |
-| Custom           | `custom [key] [title] [description] { }`                         | Not used (custom `element`s only)                                                                |
-| Image            | `image <*|element> [key] { plantuml|mermaid|kroki|image <file|url|viewKey> }` | Not used                                                                          |
+| View             | Form                                             | Meaning of `include *`                                                                           |
+| ---------------- | ------------------------------------------------ | ------------------------------------------------------------------------------------------------ |
+| System Landscape | `systemLandscape [key] [description] { }`        | All people and software systems                                                                  |
+| System Context   | `systemContext <system> [key] [description] { }` | The system in scope plus directly connected people and systems (`*?` limits it to relationships) |
+| Container        | `container <system> [key] [description] { }`     | The system's containers plus directly connected people and systems                               |
+| Component        | `component <container> [key] [description] { }`  | The container's components plus directly connected elements                                      |
+| Dynamic          | `dynamic <*                                      | system                                                                                           | container> [key] [description] { }`                                                 | Not used; list relationships inside (`<order>: a -> b "Description"`) |
+| Deployment       | `deployment <*                                   | system> <environment> [key] [description] { }`                                                   | Deployment nodes, infrastructure nodes, and container instances in that environment |
+| Filtered         | `filtered <baseKey> include                      | exclude <tags> [key] [description] { }`                                                          | Not used; filters a base view by tags                                               |
+| Custom           | `custom [key] [title] [description] { }`         | Not used (custom `element`s only)                                                                |
+| Image            | `image <*                                        | element> [key] { plantuml                                                                        | mermaid                                                                             | kroki                                                                 | image <file | url | viewKey> }` | Not used |
 
 Inside a view: `include` / `exclude` (identifiers, expressions, `*`; relationships can use `exclude "a -> b"`), `autoLayout [tb|bt|lr|rl] [rankSep] [nodeSep]`, `title`, `description`, `animation { one line of elements per step }`, `default`, `properties`.
 
@@ -114,13 +114,13 @@ configuration {
 
 ## Directives
 
-| Directive                                                      | Purpose                                                                     |
-| -------------------------------------------------------------- | --------------------------------------------------------------------------- |
-| `!include <file|directory|url>`                                | Pull in DSL fragments                                                       |
-| `!identifiers <hierarchical|flat>`                             | Identifier scope (flat by default)                                          |
-| `!impliedRelationships <true|false|fqcn>`                      | How implied relationships are created                                       |
-| `!docs <path>`                                                 | Attach Markdown / AsciiDoc to a workspace, software system, or container     |
-| `!adrs <path>`                                                 | Attach ADRs (point it at `docs/decisions` and they show up in the workspace) |
-| `!script <groovy|kotlin|ruby|javascript>` / `!script <file>`   | Manipulate the workspace with a script                                      |
-| `!plugin <fqcn>`                                               | Run a Java plugin                                                           |
-| `!element(s)` / `!relationship(s)`                             | Find existing elements or relationships and add to them                     |
+| Directive                          | Purpose                                                                      |
+| ---------------------------------- | ---------------------------------------------------------------------------- |
+| `!include <file                    | directory                                                                    | url>`                              | Pull in DSL fragments                 |
+| `!identifiers <hierarchical        | flat>`                                                                       | Identifier scope (flat by default) |
+| `!impliedRelationships <true       | false                                                                        | fqcn>`                             | How implied relationships are created |
+| `!docs <path>`                     | Attach Markdown / AsciiDoc to a workspace, software system, or container     |
+| `!adrs <path>`                     | Attach ADRs (point it at `docs/decisions` and they show up in the workspace) |
+| `!script <groovy                   | kotlin                                                                       | ruby                               | javascript>`/`!script <file>`         | Manipulate the workspace with a script |
+| `!plugin <fqcn>`                   | Run a Java plugin                                                            |
+| `!element(s)` / `!relationship(s)` | Find existing elements or relationships and add to them                      |

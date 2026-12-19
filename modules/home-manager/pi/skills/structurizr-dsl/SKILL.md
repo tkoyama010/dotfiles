@@ -9,14 +9,14 @@ Structurizr DSL is the reference implementation of the [C4 model](https://c4mode
 
 This skill drives the **official Structurizr MCP server** (<https://docs.structurizr.com/ai/mcp>), which the `structurizr-mcp` extension bridges into pi:
 
-| Tool                           | Use it for                                                            |
-| ------------------------------ | --------------------------------------------------------------------- |
-| `structurizr_validate`         | "OK" or the parse error. Run this after every edit                     |
-| `structurizr_inspect`          | C4 hygiene violations: missing descriptions, technology, disconnected elements, scope |
-| `structurizr_parse`            | The workspace as Structurizr JSON (when you need to query the model)    |
-| `structurizr_export_mermaid`   | One view as Mermaid, ready for a README or PR comment                  |
-| `structurizr_export_plantuml`  | One view as PlantUML                                                   |
-| `structurizr_export_c4plantuml`| One view as C4-PlantUML                                                |
+| Tool                            | Use it for                                                                            |
+| ------------------------------- | ------------------------------------------------------------------------------------- |
+| `structurizr_validate`          | "OK" or the parse error. Run this after every edit                                    |
+| `structurizr_inspect`           | C4 hygiene violations: missing descriptions, technology, disconnected elements, scope |
+| `structurizr_parse`             | The workspace as Structurizr JSON (when you need to query the model)                  |
+| `structurizr_export_mermaid`    | One view as Mermaid, ready for a README or PR comment                                 |
+| `structurizr_export_plantuml`   | One view as PlantUML                                                                  |
+| `structurizr_export_c4plantuml` | One view as C4-PlantUML                                                               |
 
 If a tool reports that the server is unreachable, see "Running the server" below.
 

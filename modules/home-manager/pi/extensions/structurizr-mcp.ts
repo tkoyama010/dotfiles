@@ -34,11 +34,17 @@ const PROTOCOL_VERSION = "2025-06-18";
 const CALL_TIMEOUT_MS = 60_000;
 
 /** The tools we expose, with the pi name and the description shown to the model. */
-const EXPOSED_TOOLS: Array<{ mcp: string; pi: string; description: string; viewKey?: boolean }> = [
+const EXPOSED_TOOLS: Array<{
+	mcp: string;
+	pi: string;
+	description: string;
+	viewKey?: boolean;
+}> = [
 	{
 		mcp: "validate",
 		pi: "structurizr_validate",
-		description: "Validate a Structurizr DSL workspace. Returns OK, or the parse error with the line to fix.",
+		description:
+			"Validate a Structurizr DSL workspace. Returns OK, or the parse error with the line to fix.",
 	},
 	{
 		mcp: "inspect",
@@ -49,12 +55,14 @@ const EXPOSED_TOOLS: Array<{ mcp: string; pi: string; description: string; viewK
 	{
 		mcp: "parse",
 		pi: "structurizr_parse",
-		description: "Parse a Structurizr DSL workspace into the Structurizr JSON format.",
+		description:
+			"Parse a Structurizr DSL workspace into the Structurizr JSON format.",
 	},
 	{
 		mcp: "export-mermaid",
 		pi: "structurizr_export_mermaid",
-		description: "Export one view of a Structurizr DSL workspace as Mermaid, for a README, PR, or design doc.",
+		description:
+			"Export one view of a Structurizr DSL workspace as Mermaid, for a README, PR, or design doc.",
 		viewKey: true,
 	},
 	{
@@ -66,7 +74,8 @@ const EXPOSED_TOOLS: Array<{ mcp: string; pi: string; description: string; viewK
 	{
 		mcp: "export-c4plantuml",
 		pi: "structurizr_export_c4plantuml",
-		description: "Export one view of a Structurizr DSL workspace as C4-PlantUML.",
+		description:
+			"Export one view of a Structurizr DSL workspace as C4-PlantUML.",
 		viewKey: true,
 	},
 ];
@@ -91,7 +100,9 @@ function parsePayload(body: string): JsonRpcMessage {
 		const match = line.match(/^data:\s*(.+)$/);
 		if (match) return JSON.parse(match[1]) as JsonRpcMessage;
 	}
-	throw new Error(`Unexpected response from the MCP server: ${trimmed.slice(0, 200)}`);
+	throw new Error(
+		`Unexpected response from the MCP server: ${trimmed.slice(0, 200)}`,
+	);
 }
 
 export default async function (pi: ExtensionAPI) {
@@ -100,7 +111,10 @@ export default async function (pi: ExtensionAPI) {
 	let ready: Promise<void> | undefined;
 	const registered = new Set<string>();
 
-	async function post(payload: JsonRpcMessage, signal?: AbortSignal): Promise<JsonRpcMessage> {
+	async function post(
+		payload: JsonRpcMessage,
+		signal?: AbortSignal,
+	): Promise<JsonRpcMessage> {
 		const timeout = AbortSignal.timeout(CALL_TIMEOUT_MS);
 		const response = await fetch(serverUrl(), {
 			method: "POST",
@@ -115,7 +129,9 @@ export default async function (pi: ExtensionAPI) {
 		const assigned = response.headers.get("mcp-session-id");
 		if (assigned) sessionId = assigned;
 		if (!response.ok) {
-			throw new Error(`HTTP ${response.status} ${response.statusText} from ${serverUrl()}`);
+			throw new Error(
+				`HTTP ${response.status} ${response.statusText} from ${serverUrl()}`,
+			);
 		}
 		const body = await response.text();
 		// Notifications are acknowledged with 202 and an empty body.
@@ -126,7 +142,10 @@ export default async function (pi: ExtensionAPI) {
 	async function request(method: string, params?: unknown): Promise<unknown> {
 		const id = nextId++;
 		const message = await post({ jsonrpc: "2.0", id, method, params });
-		if (message.error) throw new Error(message.error.message ?? `MCP error ${message.error.code}`);
+		if (message.error)
+			throw new Error(
+				message.error.message ?? `MCP error ${message.error.code}`,
+			);
 		return message.result;
 	}
 
@@ -154,31 +173,45 @@ export default async function (pi: ExtensionAPI) {
 			throw new Error(
 				`Could not reach the Structurizr MCP server at ${serverUrl()}: ${reason}. ` +
 					`Run it locally with "docker run -it --rm -p 3000:3000 -e PORT=3000 structurizr/mcp -dsl -mermaid -plantuml" ` +
-					`and set STRUCTURIZR_MCP_URL=http://localhost:3000/mcp, or leave the variable unset to use the hosted server.`,
+					"and set STRUCTURIZR_MCP_URL=http://localhost:3000/mcp, or leave the variable unset to use the hosted server.",
 			);
 		});
 		return ready;
 	}
 
-	async function callTool(mcpName: string, args: Record<string, unknown>): Promise<string> {
+	async function callTool(
+		mcpName: string,
+		args: Record<string, unknown>,
+	): Promise<string> {
 		await ensureReady();
-		let result: { content?: Array<{ type?: string; text?: string }>; isError?: boolean };
+		let result: {
+			content?: Array<{ type?: string; text?: string }>;
+			isError?: boolean;
+		};
 		try {
-			result = (await request("tools/call", { name: mcpName, arguments: args })) as typeof result;
+			result = (await request("tools/call", {
+				name: mcpName,
+				arguments: args,
+			})) as typeof result;
 		} catch (error) {
 			// A stale session shows up as an HTTP error; reconnect once and retry.
 			const reason = error instanceof Error ? error.message : String(error);
-			if (!reason.startsWith("HTTP ")) throw new Error(`Structurizr MCP tool "${mcpName}" failed: ${reason}`);
+			if (!reason.startsWith("HTTP "))
+				throw new Error(`Structurizr MCP tool "${mcpName}" failed: ${reason}`);
 			ready = undefined;
 			await ensureReady();
-			result = (await request("tools/call", { name: mcpName, arguments: args })) as typeof result;
+			result = (await request("tools/call", {
+				name: mcpName,
+				arguments: args,
+			})) as typeof result;
 		}
 		const text = (result.content ?? [])
 			.filter((part) => part.type === "text" && typeof part.text === "string")
 			.map((part) => part.text as string)
 			.join("\n")
 			.trim();
-		if (result.isError) throw new Error(text || `Structurizr MCP tool "${mcpName}" failed`);
+		if (result.isError)
+			throw new Error(text || `Structurizr MCP tool "${mcpName}" failed`);
 		return text || "(no output)";
 	}
 
@@ -206,9 +239,15 @@ export default async function (pi: ExtensionAPI) {
 					? `Export a Structurizr view as ${tool.mcp.replace("export-", "")}`
 					: `Structurizr ${tool.mcp} for a DSL workspace`,
 				parameters: Type.Object({
-					dsl: Type.String({ description: "The Structurizr DSL workspace source" }),
+					dsl: Type.String({
+						description: "The Structurizr DSL workspace source",
+					}),
 					...(tool.viewKey
-						? { viewKey: Type.String({ description: 'View key to export, e.g. "cont" or "ctx"' }) }
+						? {
+								viewKey: Type.String({
+									description: 'View key to export, e.g. "cont" or "ctx"',
+								}),
+							}
 						: {}),
 				}),
 				async execute(_toolCallId, params) {
@@ -216,7 +255,9 @@ export default async function (pi: ExtensionAPI) {
 					if (tool.viewKey && params.viewKey) args.viewKey = params.viewKey;
 					const text = await callTool(tool.mcp, args);
 					return {
-						content: [{ type: "text", text: tool.viewKey ? unwrapExport(text) : text }],
+						content: [
+							{ type: "text", text: tool.viewKey ? unwrapExport(text) : text },
+						],
 						details: { tool: tool.mcp },
 					};
 				},
@@ -231,7 +272,8 @@ export default async function (pi: ExtensionAPI) {
 	void ensureReady().catch(() => {});
 
 	pi.registerCommand("structurizr-status", {
-		description: "Show the Structurizr MCP server URL and whether pi can reach it",
+		description:
+			"Show the Structurizr MCP server URL and whether pi can reach it",
 		async handler(_args, ctx) {
 			try {
 				ready = undefined;
@@ -242,7 +284,10 @@ export default async function (pi: ExtensionAPI) {
 					"info",
 				);
 			} catch (error) {
-				ctx.ui.notify(error instanceof Error ? error.message : String(error), "error");
+				ctx.ui.notify(
+					error instanceof Error ? error.message : String(error),
+					"error",
+				);
 			}
 		},
 	});
