@@ -13,6 +13,7 @@
     ".pi/agent/extensions/vision-handoff-aware.ts".source = ./vision-handoff-aware.ts;
     ".pi/agent/extensions/pi-vision-handoff.json".source = ./pi-vision-handoff.json;
     ".pi/agent/extensions/rtk.ts".source = ./rtk.ts;
+    ".pi/agent/extensions/structurizr-mcp.ts".source = ./extensions/structurizr-mcp.ts;
     ".pi/agent/extensions/transifex.ts".source = ./transifex.ts;
     ".pi/agent/extensions/tryhackme.ts".source = ./tryhackme.ts;
     ".pi/agent/extensions/slack.ts".source = ./extensions/slack.ts;
@@ -21,6 +22,7 @@
     ".pi/agent/prompts/commit.md".source = ./prompts/commit.md;
     ".pi/agent/prompts/pr.md".source = ./prompts/pr.md;
     ".pi/agent/prompts/review.md".source = ./prompts/review.md;
+    ".pi/agent/skills/structurizr-dsl".source = ./skills/structurizr-dsl;
   };
 
   # zentui writes to its own config file, so it must stay mutable.
