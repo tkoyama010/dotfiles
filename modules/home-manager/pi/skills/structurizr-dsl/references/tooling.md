@@ -17,18 +17,18 @@ docker run -it --rm -p 8080:8080 -v "$PWD:/usr/local/structurizr" structurizr/li
 
 ## コマンド
 
-| コマンド | 内容 |
-|---|---|
-| `playground` | ブラウザで DSL を書いて図を見る |
-| `local` | Structurizr local を起動（Lite 相当。レイアウトを直せる） |
-| `server` | Structurizr server を起動（ライセンスが必要） |
-| `export` | PlantUML / Mermaid / 静的 HTML などに書き出す |
-| `push` / `pull` | server とのやりとり |
-| `branches` / `create` / `delete` / `lock` / `unlock` / `merge` | server のワークスペース管理 |
-| `validate` | workspace の検証（構文と整合） |
-| `inspect` | 検査（命名、説明の欠落、関係の向きなど） |
-| `list` | workspace の中の要素を一覧 |
-| `version` / `help` | — |
+| コマンド                                                       | 内容                                                      |
+| -------------------------------------------------------------- | --------------------------------------------------------- |
+| `playground`                                                   | ブラウザで DSL を書いて図を見る                           |
+| `local`                                                        | Structurizr local を起動（Lite 相当。レイアウトを直せる） |
+| `server`                                                       | Structurizr server を起動（ライセンスが必要）             |
+| `export`                                                       | PlantUML / Mermaid / 静的 HTML などに書き出す             |
+| `push` / `pull`                                                | server とのやりとり                                       |
+| `branches` / `create` / `delete` / `lock` / `unlock` / `merge` | server のワークスペース管理                               |
+| `validate`                                                     | workspace の検証（構文と整合）                            |
+| `inspect`                                                      | 検査（命名、説明の欠落、関係の向きなど）                  |
+| `list`                                                         | workspace の中の要素を一覧                                |
+| `version` / `help`                                             | —                                                         |
 
 Java 版 CLI の例（`structurizr-cli` の引数は `-w` / `-f` / `-o`）:
 
@@ -41,17 +41,17 @@ structurizr-cli export   -w workspace.dsl -f mermaid -o diagrams
 
 ## 書き出し形式（`export -format`）
 
-| 形式 | 用途 |
-|---|---|
-| `plantuml`（= `plantuml/structurizr`） | 既定の PlantUML。C4-PlantUML のマクロを使う |
-| `plantuml/c4plantuml` | C4-PlantUML（コミュニティの標準マクロ） |
-| `mermaid` | Mermaid。GitHub / Markdown にそのまま貼れる |
-| `websequencediagrams` | 動的ビュー向け |
-| `static` | 静的 HTML サイト（1 ビュー 1 ファイル） |
-| `png` / `svg` | ブラウザ版レンダラで画像にする |
-| `json` | Structurizr の JSON 形式（他ツールに渡す） |
-| `theme` | workspace の styles から theme を作る |
-| 完全修飾クラス名 | 自作のエクスポータ（`plugins/` に JAR を置く） |
+| 形式                                   | 用途                                           |
+| -------------------------------------- | ---------------------------------------------- |
+| `plantuml`（= `plantuml/structurizr`） | 既定の PlantUML。C4-PlantUML のマクロを使う    |
+| `plantuml/c4plantuml`                  | C4-PlantUML（コミュニティの標準マクロ）        |
+| `mermaid`                              | Mermaid。GitHub / Markdown にそのまま貼れる    |
+| `websequencediagrams`                  | 動的ビュー向け                                 |
+| `static`                               | 静的 HTML サイト（1 ビュー 1 ファイル）        |
+| `png` / `svg`                          | ブラウザ版レンダラで画像にする                 |
+| `json`                                 | Structurizr の JSON 形式（他ツールに渡す）     |
+| `theme`                                | workspace の styles から theme を作る          |
+| 完全修飾クラス名                       | 自作のエクスポータ（`plugins/` に JAR を置く） |
 
 - 出力先を省略すると workspace と同じディレクトリに出る
 - PlantUML / Mermaid は **styles のすべてを再現しない**（形・アイコン・線の色など）。見た目まで確認するなら playground / local / server で見る

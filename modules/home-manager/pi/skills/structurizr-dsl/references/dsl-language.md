@@ -19,26 +19,26 @@ workspace extends <file|url> { ... }
 
 ### 要素
 
-| キーワード | 書き方 | 既定タグ | 子 |
-|---|---|---|---|
-| `person` | `person <name> [description] [tags] { }` | Element, Person | description, tags, url, properties, perspectives, `->` |
-| `softwareSystem` | `softwareSystem <name> [description] [tags] { }` | Element, Software System | `!docs`, `!adrs`, group, container, description, tags, url, properties, perspectives, `->` |
-| `container` | `container <name> [description] [technology] [tags] { }` | Element, Container | `!docs`, `!adrs`, group, component, `!components`, description, technology, tags, url, properties, perspectives, `->` |
-| `component` | `component <name> [description] [technology] [tags] { }` | Element, Component | `!docs`, `!adrs`, description, technology, tags, url, properties, perspectives, group, `->` |
-| `element` | `element <name> [metadata] [description] [tags] { }` | Element | description, tags, url, properties, perspectives, `->`（C4 の外の要素。custom view で使う） |
+| キーワード       | 書き方                                                   | 既定タグ                 | 子                                                                                                                    |
+| ---------------- | -------------------------------------------------------- | ------------------------ | --------------------------------------------------------------------------------------------------------------------- |
+| `person`         | `person <name> [description] [tags] { }`                 | Element, Person          | description, tags, url, properties, perspectives, `->`                                                                |
+| `softwareSystem` | `softwareSystem <name> [description] [tags] { }`         | Element, Software System | `!docs`, `!adrs`, group, container, description, tags, url, properties, perspectives, `->`                            |
+| `container`      | `container <name> [description] [technology] [tags] { }` | Element, Container       | `!docs`, `!adrs`, group, component, `!components`, description, technology, tags, url, properties, perspectives, `->` |
+| `component`      | `component <name> [description] [technology] [tags] { }` | Element, Component       | `!docs`, `!adrs`, description, technology, tags, url, properties, perspectives, group, `->`                           |
+| `element`        | `element <name> [metadata] [description] [tags] { }`     | Element                  | description, tags, url, properties, perspectives, `->`（C4 の外の要素。custom view で使う）                           |
 
 ### デプロイ
 
-| キーワード | 書き方 |
-|---|---|
-| `deploymentEnvironment` | `deploymentEnvironment <name> { }`（子: group, deploymentGroup, deploymentNode, `->`, `-/>`） |
-| `deploymentGroup` | `deploymentGroup <name>`（関係の複製をその範囲に限る） |
-| `deploymentNode` | `deploymentNode <name> [description] [technology] [tags] [instances] { }`（入れ子可） |
-| `infrastructureNode` | `infrastructureNode <name> [description] [technology] [tags] { }`（LB、FW、DNS など） |
-| `softwareSystemInstance` | `softwareSystemInstance <identifier> [deploymentGroups] [tags] { }` |
-| `containerInstance` | `containerInstance <identifier> [deploymentGroups] [tags] { }` |
-| `instanceOf` | `softwareSystemInstance` / `containerInstance` の別名 |
-| `healthCheck` | `healthCheck <name> <url> [interval(秒,既定60)] [timeout(ms,既定0)]` |
+| キーワード               | 書き方                                                                                        |
+| ------------------------ | --------------------------------------------------------------------------------------------- |
+| `deploymentEnvironment`  | `deploymentEnvironment <name> { }`（子: group, deploymentGroup, deploymentNode, `->`, `-/>`） |
+| `deploymentGroup`        | `deploymentGroup <name>`（関係の複製をその範囲に限る）                                        |
+| `deploymentNode`         | `deploymentNode <name> [description] [technology] [tags] [instances] { }`（入れ子可）         |
+| `infrastructureNode`     | `infrastructureNode <name> [description] [technology] [tags] { }`（LB、FW、DNS など）         |
+| `softwareSystemInstance` | `softwareSystemInstance <identifier> [deploymentGroups] [tags] { }`                           |
+| `containerInstance`      | `containerInstance <identifier> [deploymentGroups] [tags] { }`                                |
+| `instanceOf`             | `softwareSystemInstance` / `containerInstance` の別名                                         |
+| `healthCheck`            | `healthCheck <name> <url> [interval(秒,既定60)] [timeout(ms,既定0)]`                          |
 
 `instances` は数か範囲（`1..N`、`0..1`、`1..3`、`0.._` など）。
 
@@ -62,17 +62,17 @@ workspace extends <file|url> { ... }
 
 `views { ... }`。子: systemLandscape / systemContext / container / component / filtered / dynamic / deployment / custom / image / styles / theme / themes / terminology / properties。
 
-| ビュー | 書き方 | `include *` の意味 |
-|---|---|---|
-| System Landscape | `systemLandscape [key] [description] { }` | すべての人とソフトウェアシステム |
-| System Context | `systemContext <system> [key] [description] { }` | 対象システム + 直接つながる人とシステム（`*?` で関係だけに限定） |
-| Container | `container <system> [key] [description] { }` | 対象システムのコンテナ + 直接つながる人とシステム |
-| Component | `component <container> [key] [description] { }` | 対象コンテナのコンポーネント + 直接つながる要素 |
-| Dynamic | `dynamic <*|system|container> [key] [description] { }` | 使わない。中に関係を書く（`<order>: a -> b "説明"`） |
-| Deployment | `deployment <*|system> <environment> [key] [description] { }` | 環境内のデプロイノード・インフラノード・コンテナインスタンス |
-| Filtered | `filtered <baseKey> include|exclude <tags> [key] [description] { }` | 使わない。base ビューにタグで絞る |
-| Custom | `custom [key] [title] [description] { }` | 使わない（`element` だけ） |
-| Image | `image <*|element> [key] { plantuml|mermaid|kroki|image <file|url|viewKey> }` | 使わない |
+| ビュー           | 書き方                                           | `include *` の意味                                               |
+| ---------------- | ------------------------------------------------ | ---------------------------------------------------------------- |
+| System Landscape | `systemLandscape [key] [description] { }`        | すべての人とソフトウェアシステム                                 |
+| System Context   | `systemContext <system> [key] [description] { }` | 対象システム + 直接つながる人とシステム（`*?` で関係だけに限定） |
+| Container        | `container <system> [key] [description] { }`     | 対象システムのコンテナ + 直接つながる人とシステム                |
+| Component        | `component <container> [key] [description] { }`  | 対象コンテナのコンポーネント + 直接つながる要素                  |
+| Dynamic          | `dynamic <*                                      | system                                                           | container> [key] [description] { }`                          | 使わない。中に関係を書く（`<order>: a -> b "説明"`） |
+| Deployment       | `deployment <*                                   | system> <environment> [key] [description] { }`                   | 環境内のデプロイノード・インフラノード・コンテナインスタンス |
+| Filtered         | `filtered <baseKey> include                      | exclude <tags> [key] [description] { }`                          | 使わない。base ビューにタグで絞る                            |
+| Custom           | `custom [key] [title] [description] { }`         | 使わない（`element` だけ）                                       |
+| Image            | `image <*                                        | element> [key] { plantuml                                        | mermaid                                                      | kroki                                                | image <file | url | viewKey> }` | 使わない |
 
 ビューの中: `include` / `exclude`（識別子・式・`*`、関係は `exclude "a -> b"` の形も可）、`autoLayout [tb|bt|lr|rl] [rankSep] [nodeSep]`、`title`、`description`、`animation { <要素...> を 1 行ずつ }`、`default`、`properties`。
 
@@ -114,13 +114,13 @@ configuration {
 
 ## ディレクティブ
 
-| ディレクティブ | 用途 |
-|---|---|
-| `!include <file|directory|url>` | DSL の断片を取り込む |
-| `!identifiers <hierarchical|flat>` | 識別子のスコープ（既定 flat） |
-| `!impliedRelationships <true|false|fqcn>` | 暗黙の関係の作り方 |
-| `!docs <path>` | Markdown / AsciiDoc を workspace・system・container に貼る |
-| `!adrs <path>` | ADR を貼る（`docs/decisions` などをそのまま使える） |
-| `!script <groovy|kotlin|ruby|javascript>` / `!script <file>` | JVM 上のスクリプトで workspace を操作 |
-| `!plugin <fqcn>` | Java プラグイン |
-| `!element(s)` / `!relationship(s)` | 既存の要素・関係を探して追記 |
+| ディレクティブ                     | 用途                                                       |
+| ---------------------------------- | ---------------------------------------------------------- |
+| `!include <file                    | directory                                                  | url>`                         | DSL の断片を取り込む          |
+| `!identifiers <hierarchical        | flat>`                                                     | 識別子のスコープ（既定 flat） |
+| `!impliedRelationships <true       | false                                                      | fqcn>`                        | 暗黙の関係の作り方            |
+| `!docs <path>`                     | Markdown / AsciiDoc を workspace・system・container に貼る |
+| `!adrs <path>`                     | ADR を貼る（`docs/decisions` などをそのまま使える）        |
+| `!script <groovy                   | kotlin                                                     | ruby                          | javascript>`/`!script <file>` | JVM 上のスクリプトで workspace を操作 |
+| `!plugin <fqcn>`                   | Java プラグイン                                            |
+| `!element(s)` / `!relationship(s)` | 既存の要素・関係を探して追記                               |
