@@ -102,19 +102,19 @@ const CRLF = /[\r\n]/;
 const BASH_BLOCKERS: Array<[RegExp, string]> = [
 	[
 		/send-email|reply-to-email/i,
-		"メールの送信は禁止されている。読み取りは MCP の list-inbox / get-email / search-emails、下書きは gmail_save_draft を使う。",
+		"Sending mail is not allowed. Use the MCP list-inbox / get-email / search-emails tools to read, and gmail_save_draft to save a draft.",
 	],
 	[
 		/pi-google-services/i,
-		"pi-google-services を bash から起動するのは禁止されている。Gmail の読み取りと下書きは MCP のツール（gmail_save_draft など）を使う。",
+		"Running the pi-google-services CLI from bash is not allowed. Use the MCP tools (gmail_save_draft and friends) to read Gmail and save drafts.",
 	],
 	[
 		/mail\.google\.com|gmail\.com\/mail/i,
-		"Gmail の画面をブラウザで操作するのは禁止されている。読み取りは MCP のツールを使う。送信は本人が手で行う。",
+		"Driving the Gmail web UI in a browser is not allowed. Use the MCP tools to read. The user sends mail by hand.",
 	],
 	[
 		/smtp\.gmail\.com/i,
-		"SMTP での送信は禁止されている。送信は本人が Gmail の画面から手で行う。",
+		"Sending over SMTP is not allowed. The user sends mail by hand from the Gmail web UI.",
 	],
 ];
 
@@ -282,17 +282,17 @@ function bashBlockReason(command: string): string | undefined {
 
 	const method = command.match(WRITE_METHOD);
 	if (method) {
-		return `Gmail API は読み取り（GET）だけ許可されている（${method[2]} は不可）。下書きは gmail_save_draft を使う。`;
+		return `The Gmail API allows reads (GET) only; ${method[2]} is not allowed. Use gmail_save_draft to save a draft.`;
 	}
 
 	const implied = command.match(IMPLIED_WRITE);
 	if (implied) {
-		return `Gmail API は読み取り（GET）だけ許可されている（${implied[1]} はボディを送る書き方で GET にならない）。下書きは gmail_save_draft を使う。`;
+		return `The Gmail API allows reads (GET) only; ${implied[1]} sends a body, which is not a GET. Use gmail_save_draft to save a draft.`;
 	}
 
 	const path = command.match(WRITE_PATH);
 	if (path) {
-		return `Gmail API の書き込みパス（${path[1]}）は禁止されている。読み取りだけ許可されている。`;
+		return `The Gmail API write path (${path[1]}) is not allowed. Reads only.`;
 	}
 
 	return undefined;
@@ -348,7 +348,7 @@ export default function (pi: ExtensionAPI) {
 		if (MAIL_TOOL.test(event.toolName) && !ALLOWED_TOOLS.has(event.toolName)) {
 			return {
 				block: true,
-				reason: `Gmail は読み取りと下書き登録だけ許可されている（${event.toolName} は不可）。送信は本人が Gmail の画面から手で行う。`,
+				reason: `Gmail allows reads and draft saving only; ${event.toolName} is not allowed. The user sends mail by hand from the Gmail web UI.`,
 			};
 		}
 
@@ -363,7 +363,7 @@ export default function (pi: ExtensionAPI) {
 			return {
 				block: true,
 				reason:
-					"Gmail の画面をブラウザで操作するのは禁止されている。読み取りは MCP のツールを使う。送信は本人が手で行う。",
+					"Driving the Gmail web UI in a browser is not allowed. Use the MCP tools to read. The user sends mail by hand.",
 			};
 		}
 
