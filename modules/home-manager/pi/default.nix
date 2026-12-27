@@ -18,6 +18,10 @@
     ".pi/agent/extensions/slack.ts".source = ./extensions/slack.ts;
     ".pi/agent/extensions/discord.ts".source = ./extensions/discord.ts;
     ".pi/agent/models.json".source = ./models.json;
+    ".pi/agent/mcp.json" = {
+      source = ./mcp.json;
+      force = true;
+    };
     ".pi/agent/prompts/commit.md".source = ./prompts/commit.md;
     ".pi/agent/prompts/pr.md".source = ./prompts/pr.md;
     ".pi/agent/prompts/review.md".source = ./prompts/review.md;

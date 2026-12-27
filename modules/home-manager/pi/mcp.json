@@ -1,0 +1,8 @@
+{
+	"mcpServers": {
+		"google-services": {
+			"command": "/home/tetsuo-koyama/.local/bin/pi-google-services",
+			"args": ["serve"]
+		}
+	}
+}
