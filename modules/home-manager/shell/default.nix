@@ -54,7 +54,12 @@ in {
     # ~/.volta/bin at roughly position 15 -- behind homebrew. Moving it to
     # initContent would promote it ahead of homebrew and silently change which
     # node and npm a login shell resolves.
+    #
+    # ~/.local/bin is added here as well as in initContent below: .zshrc is
+    # only read by interactive shells, so `zsh -c` and scripts would not find
+    # commands installed there.
     envExtra = ''
+      export PATH="$HOME/.local/bin:$PATH"
       export VOLTA_HOME="$HOME/.volta"
       export PATH="$VOLTA_HOME/bin:$PATH"
     '';
