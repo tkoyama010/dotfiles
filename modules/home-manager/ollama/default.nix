@@ -36,6 +36,8 @@
 in {
   services.ollama = {
     enable = true;
+    # Local models only: turns off Ollama's cloud models and web search.
+    environmentVariables.OLLAMA_NO_CLOUD = "1";
   };
 
   systemd.user.services.ollama-pull-qwen2_5vl = lib.mkIf pkgs.stdenv.hostPlatform.isLinux {
