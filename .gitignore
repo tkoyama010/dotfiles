@@ -44,3 +44,6 @@ opencode/package.json
 opencode/package.json
 result
 result-*
+
+# Local regtest state (bitcoind datadir + LND lnddirs)
+.regtest/

@@ -75,6 +75,7 @@
             nix run --refresh nixpkgs#home-manager -- switch -b .pre-hm-backup --flake "${self}#$host-${system}"
 
             nix run ".#install-agent-skills"
+            nix run ".#install-repo-skills"
 
             echo "Dotfiles setup complete!"
           '';
@@ -96,6 +97,21 @@
           shellHook = ''
             echo "Development environment loaded"
             echo "Run 'nix flake show' to see available apps"
+          '';
+        };
+
+        devShells.bitcoin = pkgs.mkShell {
+          buildInputs = with pkgs; [
+            bitcoind
+            lnd
+            jq
+            curl
+            openssl
+          ];
+
+          shellHook = ''
+            echo "Bitcoin/Lightning regtest shell"
+            echo "Run './scripts/regtest.sh up' to start bitcoind + alice + bob"
           '';
         };
 
@@ -121,16 +137,16 @@
       homeConfigurations =
         builtins.listToAttrs
         (nixpkgs.lib.concatMap (host:
-          nixpkgs.lib.concatMap (system: let
-            profile = import ./hosts/${host}/profile.nix {inherit system;};
-          in
-            # A profile returns null for systems it does not support.
-            nixpkgs.lib.optional (profile != null) {
-              name = "${host}-${system}";
-              value = mkHomeConfig system profile;
-            })
-          systems)
-        hosts)
+            nixpkgs.lib.concatMap (system: let
+              profile = import ./hosts/${host}/profile.nix {inherit system;};
+            in
+              # A profile returns null for systems it does not support.
+              nixpkgs.lib.optional (profile != null) {
+                name = "${host}-${system}";
+                value = mkHomeConfig system profile;
+              })
+            systems)
+          hosts)
         // builtins.listToAttrs
         (map (system: {
             name = "default-${system}";

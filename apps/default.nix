@@ -140,6 +140,27 @@
     '';
   };
 
+  # Skills that live in this repository (.agents/skills) are the ones we own and edit;
+  # install them the same way as the upstream bundle so every agent sees them.
+  repoSkills = pkgs.writeShellApplication {
+    name = "install-repo-skills";
+    runtimeInputs = with pkgs; [coreutils];
+    text = ''
+      src="${self}/.agents/skills"
+      for skills_dest in "$HOME/.claude/skills" "$HOME/.pi/agent/skills"; do
+        mkdir -p "$skills_dest"
+        for skill_dir in "$src"/*/; do
+          if [ -f "$skill_dir/SKILL.md" ]; then
+            name=$(basename "$skill_dir")
+            rm -rf "''${skills_dest:?}/''${name:?}"
+            cp -r "$skill_dir" "$skills_dest/$name"
+            echo "Installed $name -> $skills_dest/$name"
+          fi
+        done
+      done
+    '';
+  };
+
   ttydApp = pkgs.writeShellApplication {
     name = "ttyd-web";
     runtimeInputs = with pkgs; [ttyd bash];
@@ -286,6 +307,10 @@ in {
   install-agent-skills = {
     type = "app";
     program = "${agentSkills}/bin/install-agent-skills";
+  };
+  install-repo-skills = {
+    type = "app";
+    program = "${repoSkills}/bin/install-repo-skills";
   };
   ttyd = {
     type = "app";
