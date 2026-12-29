@@ -7,14 +7,14 @@ servers come from) and **credentials**.
 
 ## Where things live
 
-| Path | Contents |
-| --- | --- |
-| `modules/home-manager/pi/settings.json` | theme, default model, and the `packages` list (skills + MCP providers) |
-| `modules/home-manager/pi/models.json` | model and provider definitions |
+| Path                                      | Contents                                                                              |
+| ----------------------------------------- | ------------------------------------------------------------------------------------- |
+| `modules/home-manager/pi/settings.json`   | theme, default model, and the `packages` list (skills + MCP providers)                |
+| `modules/home-manager/pi/models.json`     | model and provider definitions                                                        |
 | `modules/home-manager/pi/extensions/*.ts` | local extensions (Slack, Discord, RTK, Transifex, TryHackMe, caveman, vision handoff) |
-| `modules/home-manager/pi/prompts/*.md` | prompt templates (`/commit`, `/pr`, `/review`) |
-| `.agents/skills/*/SKILL.md` | skills owned by this repository |
-| `~/.pi/agent/web-search.json` | search-provider API keys (not in the repository — see below) |
+| `modules/home-manager/pi/prompts/*.md`    | prompt templates (`/commit`, `/pr`, `/review`)                                        |
+| `.agents/skills/*/SKILL.md`               | skills owned by this repository                                                       |
+| `~/.pi/agent/web-search.json`             | search-provider API keys (not in the repository — see below)                          |
 
 ## Skills
 
@@ -40,16 +40,16 @@ write it as "Use when …".
 MCP servers reach pi as **packages**, declared in the `packages` array of
 `modules/home-manager/pi/settings.json`. The ones in use:
 
-| Package | Tool namespace it exposes |
-| --- | --- |
-| `npm:pi-google-services` | Google Drive, Gmail, Calendar, Tasks, Contacts |
-| `git:github.com/tkoyama010/pi-zulip` | Zulip streams, messages, drafts |
-| `git:github.com/tkoyama010/pi-google-home` | Google Home / SDM devices |
-| `npm:@nilskluewer/pi-atlassian-mcp` | Atlassian (Jira, Confluence) |
-| `git:github.com/nicobailon/pi-web-access` | `web_search`, `fetch_content`, `source_check`, `get_search_content` |
-| `npm:pi-code-review-graph` | `crg_*` code-review graph tools |
-| local extension `extensions/slack.ts` | `slack_*` |
-| local extension `extensions/discord.ts` | `discord_*` |
+| Package                                    | Tool namespace it exposes                                           |
+| ------------------------------------------ | ------------------------------------------------------------------- |
+| `npm:pi-google-services`                   | Google Drive, Gmail, Calendar, Tasks, Contacts                      |
+| `git:github.com/tkoyama010/pi-zulip`       | Zulip streams, messages, drafts                                     |
+| `git:github.com/tkoyama010/pi-google-home` | Google Home / SDM devices                                           |
+| `npm:@nilskluewer/pi-atlassian-mcp`        | Atlassian (Jira, Confluence)                                        |
+| `git:github.com/nicobailon/pi-web-access`  | `web_search`, `fetch_content`, `source_check`, `get_search_content` |
+| `npm:pi-code-review-graph`                 | `crg_*` code-review graph tools                                     |
+| local extension `extensions/slack.ts`      | `slack_*`                                                           |
+| local extension `extensions/discord.ts`    | `discord_*`                                                         |
 
 Two more packages are **skills rather than servers**: `caveman` (terse-output mode) and `ponytail`
 (minimal-diff mode). The remaining entries (`pi-zentui`, `@josephyoung/pi-exit`,
@@ -58,7 +58,7 @@ extensions.
 
 Servers that are not worth a permanent dependency can be installed at runtime through the `mcp`
 gateway (`mcp({ action: "install", url: … })`); those are cached outside the repository in
-`~/.pi/agent/mcp-cache.json` and are therefore *not* reproducible from this repository. If a server
+`~/.pi/agent/mcp-cache.json` and are therefore _not_ reproducible from this repository. If a server
 turns out to be load-bearing, move it into `settings.json`.
 
 ## Credentials

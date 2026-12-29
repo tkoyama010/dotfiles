@@ -2,6 +2,7 @@
 !.pi/code-review-graph/
 !.pi/code-review-graph/.gitignore
 # GitHub Copilot CLI - exclude sensitive data
+# Local regtest state (bitcoind datadir + LND lnddirs)
 # Nix
 # Python cache
 # opencode - exclude generated/local artifacts
@@ -23,6 +24,7 @@
 .pi/
 .pi/code-review-graph/*
 .python-version
+.regtest/
 .ruff_cache/
 .ssh
 .venv/
@@ -44,6 +46,3 @@ opencode/package.json
 opencode/package.json
 result
 result-*
-
-# Local regtest state (bitcoind datadir + LND lnddirs)
-.regtest/

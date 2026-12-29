@@ -29,17 +29,17 @@ prints what it skipped.
 
 ## Facts you need when wiring something else to it
 
-| Item | Value |
-| --- | --- |
-| bitcoind RPC | `http://127.0.0.1:18453`, user `regtest`, password `regtest`, wallet `regtest` |
-| bitcoind P2P | `127.0.0.1:18454` |
-| ZMQ | `tcp://127.0.0.1:28353` (rawblock), `tcp://127.0.0.1:28354` (rawtx) |
-| alice / bob gRPC | `127.0.0.1:10011` / `127.0.0.1:10012` |
-| alice / bob REST | `https://127.0.0.1:8181` / `https://127.0.0.1:8182` |
-| alice / bob P2P | `127.0.0.1:9835` / `127.0.0.1:9836` |
-| macaroon | `./.regtest/<node>/data/chain/bitcoin/regtest/admin.macaroon` |
-| TLS certificate | `./.regtest/<node>/tls.cert` |
-| state directory | `./.regtest` (override with `REGTEST_DIR`) |
+| Item             | Value                                                                          |
+| ---------------- | ------------------------------------------------------------------------------ |
+| bitcoind RPC     | `http://127.0.0.1:18453`, user `regtest`, password `regtest`, wallet `regtest` |
+| bitcoind P2P     | `127.0.0.1:18454`                                                              |
+| ZMQ              | `tcp://127.0.0.1:28353` (rawblock), `tcp://127.0.0.1:28354` (rawtx)            |
+| alice / bob gRPC | `127.0.0.1:10011` / `127.0.0.1:10012`                                          |
+| alice / bob REST | `https://127.0.0.1:8181` / `https://127.0.0.1:8182`                            |
+| alice / bob P2P  | `127.0.0.1:9835` / `127.0.0.1:9836`                                            |
+| macaroon         | `./.regtest/<node>/data/chain/bitcoin/regtest/admin.macaroon`                  |
+| TLS certificate  | `./.regtest/<node>/tls.cert`                                                   |
+| state directory  | `./.regtest` (override with `REGTEST_DIR`)                                     |
 
 Talk to the nodes directly when the script does not cover a step:
 
@@ -62,11 +62,11 @@ lncli --lnddir=./.regtest/alice --network=regtest --rpcserver=127.0.0.1:10011 ge
 
 ## Troubleshooting
 
-| Symptom | Cause and fix |
-| --- | --- |
-| `lnd` exits with "unable to load RPC credentials for btcd" | `bitcoin.node=bitcoind` missing from `lnd.conf` |
-| `lnd` exits asking for ZMQ | `bitcoind.zmqpubrawblock` / `bitcoind.zmqpubrawtx` missing on either side |
-| `bitcoind` rejects `rpcport`/`port` | They must sit under the `[regtest]` section |
-| `Requested wallet does not exist or is not loaded` | Run `up` (which loads/creates the `regtest` wallet) before `fund` |
-| `No route to host` / timeout on `lncli` | Ports are already taken by another stack; override `ALICE_RPC_PORT` etc. |
-| Stale processes after an aborted run | `./scripts/regtest.sh down`, then delete `./.regtest` to start clean |
+| Symptom                                                    | Cause and fix                                                             |
+| ---------------------------------------------------------- | ------------------------------------------------------------------------- |
+| `lnd` exits with "unable to load RPC credentials for btcd" | `bitcoin.node=bitcoind` missing from `lnd.conf`                           |
+| `lnd` exits asking for ZMQ                                 | `bitcoind.zmqpubrawblock` / `bitcoind.zmqpubrawtx` missing on either side |
+| `bitcoind` rejects `rpcport`/`port`                        | They must sit under the `[regtest]` section                               |
+| `Requested wallet does not exist or is not loaded`         | Run `up` (which loads/creates the `regtest` wallet) before `fund`         |
+| `No route to host` / timeout on `lncli`                    | Ports are already taken by another stack; override `ALICE_RPC_PORT` etc.  |
+| Stale processes after an aborted run                       | `./scripts/regtest.sh down`, then delete `./.regtest` to start clean      |

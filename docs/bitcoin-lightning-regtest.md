@@ -26,11 +26,11 @@ without breaking a running environment.
 
 Deliberately non-default, so a Polar network can keep `18443`/`18444` while this runs:
 
-| Process | RPC/gRPC | REST | P2P |
-| --- | --- | --- | --- |
-| bitcoind | 18453 | – | 18454 |
-| alice (LND) | 10011 | 8181 | 9835 |
-| bob (LND) | 10012 | 8182 | 9836 |
+| Process     | RPC/gRPC | REST | P2P   |
+| ----------- | -------- | ---- | ----- |
+| bitcoind    | 18453    | –    | 18454 |
+| alice (LND) | 10011    | 8181 | 9835  |
+| bob (LND)   | 10012    | 8182 | 9836  |
 
 Override with `BITCOIND_RPC_PORT`, `ALICE_RPC_PORT`, `BOB_RPC_PORT`, `CHANNEL_AMOUNT`,
 `FUND_AMOUNT`, `REGTEST_DIR`, and friends.
@@ -49,16 +49,16 @@ on purpose.
 
 ## Mapping the printed hand-out (Polar) to this harness
 
-| Hand-out step (Polar) | Here |
-| --- | --- |
-| Create network, Bitcoin Core ×1 | `./scripts/regtest.sh up` |
-| `bitcoin-cli generatetoaddress 101 <addr>` | `./scripts/regtest.sh fund` (101 blocks, then funds both wallets) |
-| Drag LND nodes, wait for green dot | `up` starts alice and bob and waits for `getinfo` |
-| "資金をデポジット" (Bitcoin Core → LND wallet) | `fund` sends 1 BTC to each node's `newaddress` |
-| "チャネルを開く" (発信) | `channel` connects and runs `openchannel --local_amt 2000000`, then mines 6 blocks |
-| "インボイス作成" / "支払う" | `pay <sats>` (bob invoices, alice pays, then `lookupinvoice`) |
-| Right-click channel → close | `close` (`closechannel`, then 6 blocks, then `closedchannels`) |
-| Connect tab (REST host, macaroon, cert) | `~/.regtest/{alice,bob}/data/chain/bitcoin/regtest/admin.macaroon`, `~/.regtest/{alice,bob}/tls.cert`, REST on `8181`/`8182` |
+| Hand-out step (Polar)                          | Here                                                                                                                         |
+| ---------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| Create network, Bitcoin Core ×1                | `./scripts/regtest.sh up`                                                                                                    |
+| `bitcoin-cli generatetoaddress 101 <addr>`     | `./scripts/regtest.sh fund` (101 blocks, then funds both wallets)                                                            |
+| Drag LND nodes, wait for green dot             | `up` starts alice and bob and waits for `getinfo`                                                                            |
+| "資金をデポジット" (Bitcoin Core → LND wallet) | `fund` sends 1 BTC to each node's `newaddress`                                                                               |
+| "チャネルを開く" (発信)                        | `channel` connects and runs `openchannel --local_amt 2000000`, then mines 6 blocks                                           |
+| "インボイス作成" / "支払う"                    | `pay <sats>` (bob invoices, alice pays, then `lookupinvoice`)                                                                |
+| Right-click channel → close                    | `close` (`closechannel`, then 6 blocks, then `closedchannels`)                                                               |
+| Connect tab (REST host, macaroon, cert)        | `~/.regtest/{alice,bob}/data/chain/bitcoin/regtest/admin.macaroon`, `~/.regtest/{alice,bob}/tls.cert`, REST on `8181`/`8182` |
 
 ## Recipes worth keeping
 
@@ -94,19 +94,19 @@ Non-obvious failures that cost real time, worth reading before debugging from sc
 
 ### bitcoind
 
-- `rpcport`/`port` in `bitcoin.conf` are rejected with *"Config setting for -port only applied on
-  regtest network when in [regtest] section"* when the file also sets `regtest=1`. Put them under
+- `rpcport`/`port` in `bitcoin.conf` are rejected with _"Config setting for -port only applied on
+  regtest network when in [regtest] section"_ when the file also sets `regtest=1`. Put them under
   `[regtest]`.
 - A wallet must exist before `getnewaddress`/`sendtoaddress`; a fresh datadir has none. The harness
   runs `loadwallet` and falls back to `createwallet`, and passes `-rpcwallet=` on every call.
 
 ### LND
 
-- `lnd` defaults to the **btcd** backend and fails with *"unable to load RPC credentials for
-  btcd"*. Set `bitcoin.node=bitcoind` explicitly (0.21 no longer infers it from the presence of
+- `lnd` defaults to the **btcd** backend and fails with _"unable to load RPC credentials for
+  btcd"_. Set `bitcoin.node=bitcoind` explicitly (0.21 no longer infers it from the presence of
   `bitcoind.*` settings).
-- It also refuses to start without ZMQ: *"please set bitcoind.rpcuser and bitcoind.rpcpass (or
-  bitcoind.rpccookie) together with bitcoind.zmqpubrawblock, bitcoind.zmqpubrawtx"*. Configure ZMQ
+- It also refuses to start without ZMQ: _"please set bitcoind.rpcuser and bitcoind.rpcpass (or
+  bitcoind.rpccookie) together with bitcoind.zmqpubrawblock, bitcoind.zmqpubrawtx"_. Configure ZMQ
   on both `bitcoind` and LND.
 - `--noseedbackup` avoids the interactive seed prompt. Regtest/testnet only — never mainnet.
 - `lncli` reads `--lnddir`, `--network=regtest` (for the macaroon path) and `--rpcserver`; the
@@ -135,7 +135,7 @@ A GUI application that shells out to `docker-compose` only sees it if `~/.local/
 - Without `libfuse2` the AppImage cannot mount. `--appimage-extract` once, then run
   `AppRun`/`polar` with `APPDIR` exported from a wrapper script.
 - On Wayland, Electron aborts with `FATAL:gpu_data_manager_impl_private.cc(415)] GPU process isn't
-  usable. Goodbye.` Use `--ozone-platform=x11`.
+usable. Goodbye.` Use `--ozone-platform=x11`.
 - The designer canvas can be driven over the Chrome DevTools Protocol: sidebar items drag with
   `Input.setInterceptDrags` + `Input.dispatchDragEvent` (`mimeType: react-flow-chart`), and nodes
   move with plain `Input.dispatchMouseEvent` drags. Handy for scripted setups, but it is exactly the
@@ -144,10 +144,10 @@ A GUI application that shells out to `docker-compose` only sees it if `~/.local/
 ### BTCPay Server on regtest
 
 - NBXplorer exits with `Configuration: POSTGRES is required` unless `NBXPLORER_POSTGRES` is set.
-- Connecting a *custom* Lightning node over HTTPS is refused for non-admins: *"You do not have
+- Connecting a _custom_ Lightning node over HTTPS is refused for non-admins: _"You do not have
   'btcpay.server.canmodifyserversettings' rights, so the connection string should not contain
   parameters ending in 'filepath' or 'directorypath', use 'certthumbprint', point to a local
-  endpoint, or use a DNS name for a non-HTTP endpoint."* The user needs the `ServerAdmin` role.
+  endpoint, or use a DNS name for a non-HTTP endpoint."_ The user needs the `ServerAdmin` role.
 - Authorization claims are baked into the auth cookie: after granting a role, **log out and log in
   again**, otherwise the old claims keep failing.
 - Greenfield API has no endpoint to set the Lightning connection (checked against the 2.5.1
